@@ -54,7 +54,7 @@ db.getConnection((err, connection) => {
   if (err) {
     console.error('❌ ERRO AO OBTER CONEXÃO DO POOL:', err.message);
   } else {
-    console.log('✅ CONECTADO AO MYSQL DA CLEVER CLOUD VIA POOL!');
+    console.log('✅ CONECTADO AO MYSQL DO RENDER VIA POOL!');
     connection.release(); // Libera a conexão de volta para o pool
   }
 });
