@@ -37,7 +37,7 @@ app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
 });
 
-// Configuração adaptada com as variáveis automáticas da Clever Cloud
+// Configuração adaptada com as variáveis automáticas do render
 const db = mysql.createPool({
   host: process.env.MYSQL_ADDON_HOST,
   user: process.env.MYSQL_ADDON_USER,
@@ -47,7 +47,7 @@ const db = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
-  // Removido o bloco SSL obrigatório do TiDB antigo para evitar conflitos no MySQL da Clever Cloud
+  // Removido o bloco SSL obrigatório do TiDB antigo para evitar conflitos no MySQL do render
 });
 
 db.getConnection((err, connection) => {
