@@ -11,8 +11,9 @@ const allowedOrigins = [
   'http://localhost:5173', // Caso use Vite localmente
   'https://backendsupermarket.vercel.app', // URL principal de produção
   'https://backendsupermarket-imx5af751-pollyannasanto.vercel.app', // URL de deploy específico
-  process.env.FRONTEND_URL // Mantém a variável de ambiente se configurada
-];
+  process.env.FRONTEND_URL,
+  ].filter(Boolean); // Mantém a variável de ambiente se configurada
+
 const corsOptions = {
   origin: function (origin, callback) {
     // Permite requisições sem origem (como aplicativos mobile, Postman ou a própria API testando local)
@@ -37,17 +38,17 @@ app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
 });
 
-// Configuração adaptada com as variáveis automáticas do render
+// Configuração adaptada com as variáveis automáticas do clever cloud
 const db = mysql.createPool({
   host: process.env.MYSQL_ADDON_HOST,
   user: process.env.MYSQL_ADDON_USER,
   password: process.env.MYSQL_ADDON_PASSWORD,
   database: process.env.MYSQL_ADDON_DB,
-  port: process.env.MYSQL_ADDON_PORT || 3306, 
+  port: Number(process.env.MYSQL_ADDON_PORT) || 3306,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
-  // Removido o bloco SSL obrigatório do TiDB antigo para evitar conflitos no MySQL do render
+  
 });
 
 db.getConnection((err, connection) => {
